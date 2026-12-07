@@ -1,18 +1,15 @@
 {
   "files": {
-    "main.css": "/static/css/main.75c6ed8a.css",
-    "main.js": "/static/js/main.617aa5e9.js",
+    "main.css": "/static/css/main.d73455b5.css",
+    "main.js": "/static/js/main.40aba52d.js",
     "static/js/787.11baedba.chunk.js": "/static/js/787.11baedba.chunk.js",
-    "static/media/Armel_home2.jpg": "/static/media/Armel_home2.55b726eabf5b72641d62.jpg",
-    "static/media/map.jpg": "/static/media/map.3e5949c9b6f7cd03bd31.jpg",
     "index.html": "/index.html",
-    "static/media/shape.svg": "/static/media/shape.615705d6eda69ae683e0.svg",
-    "main.75c6ed8a.css.map": "/static/css/main.75c6ed8a.css.map",
-    "main.617aa5e9.js.map": "/static/js/main.617aa5e9.js.map",
+    "main.d73455b5.css.map": "/static/css/main.d73455b5.css.map",
+    "main.40aba52d.js.map": "/static/js/main.40aba52d.js.map",
     "787.11baedba.chunk.js.map": "/static/js/787.11baedba.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.75c6ed8a.css",
-    "static/js/main.617aa5e9.js"
+    "static/css/main.d73455b5.css",
+    "static/js/main.40aba52d.js"
   ]
 }
