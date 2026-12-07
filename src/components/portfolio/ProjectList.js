@@ -1,64 +1,60 @@
-import React, { Component } from 'react'; 
-import { portfolioData } from '../../data/portfolioData';
-import Project from './Project';
-export default class ProjectList extends Component {
-    state= {
-        projects:portfolioData,
-        radios: [
-            {id:1, value:"Java"},
-            {id:2, value:"Angular"},
-            {id:3, value:"React"},
-            {id:4, value:"Python"},
-            {id:5, value:"Javascript"},
-            {id:5, value:"CSS"}
-        ],
-        selectedRadio:"Java" 
-    };
+import React, { useState } from "react";
+import { portfolioData } from "../../data/portfolioData";
+import Project from "./Project";
 
-    handleRadio = (event)=>{
-        let radio = event.target.value;
-        this.setState({selectedRadio: radio})
-    }
+const categories = [
+  "Tous",
+  "Automatisation & API",
+  "Électricité & Circuits",
+  "Logiciel & Systèmes",
+];
 
-    render() { 
-        let {projects, radios, selectedRadio}=this.state;
-        return (
-            <div className='portfolioContent'>
-                <ul className='radioDisplay'>
-                    {
-                        radios.map((radio)=>{
-                            return (
-                                <li key={radio.id}>
-                                    <input
-                                        type="radio"
-                                        name="radio"
-                                        checked={radio.value===selectedRadio}
-                                        value={radio.value}
-                                        id={radio.id}
-                                        onChange={this.handleRadio}  />
-                                    <label htmlFor={radio.value}>{radio.value}</label>
-                                </li>
-                            )
-                        })
-                    }
-                </ul>
-                <div className='projects'>
-               {
-                projects
-                .filter(item=>item.languages.includes(selectedRadio))
-                .map(item =>{
+const ProjectList = () => {
+  const [selectedCategory, setSelectedCategory] = useState("Tous");
 
-                    return (<Project 
-                        key={item.id}
-                        item={item}
-                    />)
-                })
-               }
-                 </div>
-            </div>
-        );
-    }
-}
+  const filteredProjects =
+    selectedCategory === "Tous"
+      ? portfolioData
+      : portfolioData.filter((item) => item.category === selectedCategory);
 
+  return (
+    <div className="space-y-5">
+      {/* Filtres en pills accessibles aussi sur mobile */}
+      <div
+        role="tablist"
+        aria-label="Filtrer les projets par domaine"
+        className="flex gap-2 overflow-x-auto rounded-2xl border border-slate-800/90 bg-slate-900/90 p-2.5 shadow-lg"
+      >
+        {categories.map((cat) => {
+          const isActive = selectedCategory === cat;
+          return (
+            <button
+              key={cat}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              onClick={() => setSelectedCategory(cat)}
+              className={[
+                "shrink-0 rounded-xl px-4 py-2 text-xs font-semibold transition-all sm:text-sm",
+                isActive
+                  ? "bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20"
+                  : "text-slate-300 hover:bg-slate-800 hover:text-slate-50",
+              ].join(" ")}
+            >
+              {cat}
+            </button>
+          );
+        })}
+      </div>
 
- 
+      {/* Grille de projets */}
+      <div className="grid gap-5 md:grid-cols-2">
+        {filteredProjects.map((item) => (
+          <Project key={item.id} item={item} />
+        ))}
+      </div>
+    </div>
+  );
+};
+
+export default ProjectList;
